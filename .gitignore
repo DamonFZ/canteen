@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# 数据产物
+data/processed/
+data/external/
+outputs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
