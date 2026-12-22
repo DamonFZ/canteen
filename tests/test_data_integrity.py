@@ -76,13 +76,10 @@ class TestClosedDays:
             assert n == 0, f"{d} 应为休店无菜单，实际有 {n} 条菜品"
 
     def test_closed_days_no_meal_rows(self, revenue_daily, base_meal):
-        """休店日不应出现在 base_aligned_meal 中"""
+        """休店日不应出现在 base_aligned_meal 中；剔除日 10/18 仍在（营业且有菜单，由模型掩码控制）"""
         for d in self.CLOSED_DATES:
             assert d not in base_meal["date"].values, \
                 f"{d} 是休店日，不应出现在 base_aligned_meal"
-        # base_aligned_meal 也不应有 10/18 剔除日
-        assert "2026-10-18" not in base_meal["date"].values, \
-            "2026-10-18 是剔除日，不应出现在 base_aligned_meal"
 
 
 # =========================================================================

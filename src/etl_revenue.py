@@ -238,8 +238,8 @@ def run_etl_revenue() -> pd.DataFrame:
     print(f"  meal_total 合计: {df_out['meal_total'].sum():.2f}")
 
     # ---- 生成 base_aligned_meal.csv（date × meal 粒度） ----
-    # 仅保留营业且有菜单的记录
-    df_aligned = df[df["is_open"] & df["has_menu"] & ~df["is_excluded"]].copy()
+    # 仅保留营业且有菜单的记录（含 10/18 重阳节减配日，排除逻辑由模型掩码控制）
+    df_aligned = df[df["is_open"] & df["has_menu"]].copy()
 
     meal_rows = []
     for _, r in df_aligned.iterrows():
